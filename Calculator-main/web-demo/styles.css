@@ -106,27 +106,30 @@ button:focus-visible, input:focus-visible {
 }
 
 .menu-button, .history-button {
+  --toolbar-button-bg: #242424;
   width: clamp(36px, calc(var(--key-size) * .52), 50px);
   height: clamp(36px, calc(var(--key-size) * .52), 50px);
   display: grid;
   place-items: center;
   padding: 0;
   border-radius: 50%;
-  background: linear-gradient(145deg, #242424, #1d1d1d);
-  box-shadow: inset 0 0 0 1px #333;
+  background: var(--toolbar-button-bg);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%), inset 0 1px 2px rgb(255 255 255 / 10%);
 }
 
 .history-button svg, .menu-button svg {
-  width: 54%;
-  height: 54%;
+  width: 60%;
+  height: 60%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.menu-button svg circle { fill: currentColor; stroke: none; }
+.menu-button svg { fill: currentColor; stroke: none; }
+.menu-button .calculator-cutout { fill: var(--toolbar-button-bg); }
 
 .readout {
   flex: 0 0 auto;

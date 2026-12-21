@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-build="17">
+<html lang="en" data-build="18">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10,7 +10,7 @@
   <title>Smart Calculator</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <main class="app" aria-label="Calculator">
@@ -24,17 +24,19 @@
         </button>
         <button class="menu-button" id="menuButton" type="button" aria-label="Markup settings" aria-controls="markupPanel" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="6" y="3" width="12" height="18" rx="2" />
-            <path d="M8.5 7h7" />
-            <circle cx="9" cy="12" r=".7" />
-            <circle cx="12" cy="12" r=".7" />
-            <circle cx="15" cy="12" r=".7" />
-            <circle cx="9" cy="15" r=".7" />
-            <circle cx="12" cy="15" r=".7" />
-            <circle cx="15" cy="15" r=".7" />
-            <circle cx="9" cy="18" r=".7" />
-            <circle cx="12" cy="18" r=".7" />
-            <circle cx="15" cy="18" r=".7" />
+            <rect x="5" y="2" width="14" height="20" rx="2.5" />
+            <rect class="calculator-cutout" x="7" y="4.5" width="10" height="4.5" rx="1" />
+            <g class="calculator-cutout">
+              <circle cx="8.5" cy="12" r="1.1" />
+              <circle cx="12" cy="12" r="1.1" />
+              <circle cx="15.5" cy="12" r="1.1" />
+              <circle cx="8.5" cy="15.5" r="1.1" />
+              <circle cx="12" cy="15.5" r="1.1" />
+              <circle cx="15.5" cy="15.5" r="1.1" />
+              <circle cx="8.5" cy="19" r="1.1" />
+              <circle cx="12" cy="19" r="1.1" />
+              <circle cx="15.5" cy="19" r="1.1" />
+            </g>
           </svg>
         </button>
       </div>
@@ -98,7 +100,7 @@
     </aside>
   </main>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script>
     if ("serviceWorker" in navigator) {
       let registration;
