@@ -1,12 +1,14 @@
-const APP_VERSION = "19";
+const APP_VERSION = "20";
 const CACHE_NAME = `smartcalculator-pwa-v${APP_VERSION}`;
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=19",
-  "./app.js?v=19",
+  "./styles.css?v=20",
+  "./app.js?v=20",
   "./manifest.json",
-  "./icon.svg"
+  "./icon-180.png?v=20",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
