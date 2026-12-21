@@ -99,6 +99,8 @@ button:focus-visible, input:focus-visible {
 }
 
 .topbar {
+  position: relative;
+  top: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
