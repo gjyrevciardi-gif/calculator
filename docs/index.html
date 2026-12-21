@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="17">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10,7 +10,7 @@
   <title>Smart Calculator</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <main class="app" aria-label="Calculator">
@@ -98,11 +98,25 @@
     </aside>
   </main>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
   <script>
     if ("serviceWorker" in navigator) {
+      let registration;
+      let checking = false;
+      const checkForUpdate = () => {
+        if (!registration || checking) return;
+        checking = true;
+        registration.update().catch(() => {}).finally(() => { checking = false; });
+      };
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js");
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+          .then((result) => { registration = result; })
+          .catch(() => {});
+      });
+      window.addEventListener("pageshow", checkForUpdate);
+      window.addEventListener("focus", checkForUpdate);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkForUpdate();
       });
     }
   </script>
