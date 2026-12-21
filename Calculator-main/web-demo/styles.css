@@ -85,7 +85,7 @@ button:focus-visible, input:focus-visible {
   }
 
   .app {
-    --viewport-height: 100dvh;
+    --viewport-height: var(--standalone-screen-height, 100dvh);
     --viewport-top: 0px;
   }
 

@@ -142,6 +142,21 @@ function syncViewportSize() {
 
   document.documentElement.style.setProperty("--viewport-height", `${height}px`);
   document.documentElement.style.setProperty("--viewport-top", `${top}px`);
+
+  // Installed phones can report a viewport that excludes the status bar.
+  // Use the physical screen height only for a full-width portrait phone app.
+  const installed = window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true;
+  const screenWidth = Math.min(window.screen.width, window.screen.height);
+  const screenHeight = Math.max(window.screen.width, window.screen.height);
+  const fullScreenPhone = installed && window.matchMedia("(pointer: coarse)").matches
+    && window.innerWidth <= 500 && window.innerHeight > window.innerWidth
+    && Math.abs(window.innerWidth - screenWidth) <= 1;
+  if (fullScreenPhone) {
+    document.documentElement.style.setProperty("--standalone-screen-height", `${screenHeight}px`);
+  } else {
+    document.documentElement.style.removeProperty("--standalone-screen-height");
+  }
   requestAnimationFrame(fitReadout);
 }
 
