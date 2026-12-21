@@ -75,11 +75,24 @@ button:focus-visible, input:focus-visible {
   flex-direction: column;
 }
 
-/* Home Screen launches have no Safari toolbar below the calculator. */
+/* Match the native calculator's insets in the full Home Screen viewport. */
 @media (display-mode: standalone) {
   :root {
-    --layout-offset: 48px;
-    --app-pad-bottom: max(12px, env(safe-area-inset-bottom));
+    --app-pad-x: clamp(14px, 4.1vw, 22px);
+    --layout-offset: 0px;
+    --app-pad-bottom: calc(env(safe-area-inset-bottom) + 28px);
+    --key-gap: clamp(7px, 2.1vw, 10px);
+  }
+
+  .app {
+    --viewport-height: 100dvh;
+    --viewport-top: 0px;
+  }
+
+  /* Use the visual viewport again while the settings keyboard is open. */
+  .app:has(.markup-control input:focus) {
+    --viewport-height: inherit;
+    --viewport-top: inherit;
   }
 
   .calculator { max-height: none; }
