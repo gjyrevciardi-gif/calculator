@@ -78,7 +78,7 @@ button:focus-visible, input:focus-visible {
 /* Match the native calculator's insets in the full Home Screen viewport. */
 @media (display-mode: standalone) {
   :root {
-    --app-pad-x: clamp(14px, 4.1vw, 22px);
+    --app-pad-x: clamp(7px, 1.8vw, 10px);
     --layout-offset: 0px;
     --app-pad-bottom: calc(env(safe-area-inset-bottom) + 28px);
     --key-gap: clamp(7px, 2.1vw, 10px);

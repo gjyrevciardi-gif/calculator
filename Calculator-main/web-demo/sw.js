@@ -1,8 +1,8 @@
-const CACHE_NAME = "smartcalculator-pwa-v14";
+const CACHE_NAME = "smartcalculator-pwa-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=15",
   "./app.js",
   "./manifest.json",
   "./icon.svg"
