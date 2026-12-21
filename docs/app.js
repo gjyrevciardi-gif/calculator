@@ -59,6 +59,8 @@ document.addEventListener("touchmove", (event) => {
 
 bindControlButton(menuButton, () => {
   markupPanel.hidden = !markupPanel.hidden;
+  menuButton.setAttribute("aria-expanded", String(!markupPanel.hidden));
+  fitReadout();
 });
 
 bindControlButton(historyButton, () => {
@@ -91,6 +93,13 @@ keys.addEventListener("touchend", (event) => {
 }, { passive: false });
 
 keys.addEventListener("touchcancel", clearPressedKey);
+
+// Keyboard and assistive-technology activation has no pointerup event.
+keys.addEventListener("click", (event) => {
+  if (event.detail !== 0) return;
+  const button = event.target.closest("button");
+  if (button) pressKey(button);
+});
 
 keys.addEventListener("pointerdown", (event) => {
   const button = event.target.closest("button");
@@ -133,6 +142,23 @@ function syncViewportSize() {
 
   document.documentElement.style.setProperty("--viewport-height", `${height}px`);
   document.documentElement.style.setProperty("--viewport-top", `${top}px`);
+  requestAnimationFrame(fitReadout);
+}
+
+function fitReadout() {
+  for (const element of [display, expression]) {
+    element.style.fontSize = "";
+    if (!element.textContent) continue;
+    const style = getComputedStyle(element);
+    const canvas = fitReadout.canvas || (fitReadout.canvas = document.createElement("canvas"));
+    const context = canvas.getContext("2d");
+    if (!context) continue;
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const width = context.measureText(element.textContent).width;
+    if (width > element.clientWidth) {
+      element.style.fontSize = `${parseFloat(style.fontSize) * element.clientWidth / width * .98}px`;
+    }
+  }
 }
 
 function bindControlButton(button, handler) {
@@ -344,7 +370,7 @@ function render() {
 
   expression.textContent = state.lastExpression;
   display.textContent = displayText;
-  display.style.fontSize = displayText.length > 9 ? "clamp(46px, 14vw, 82px)" : "";
+  fitReadout();
   expression.style.visibility = state.lastExpression ? "visible" : "hidden";
   clearButton.textContent = (state.lastExpression && state.waitingForNumber)
     || (state.current === "0" && state.queuedOperations.length === 0)
@@ -362,7 +388,7 @@ function render() {
 function displayOperation(operation) {
   if (operation === "/") return "\u00f7";
   if (operation === "x") return "\u00d7";
-  if (operation === "-") return "-";
+  if (operation === "-") return "\u2212";
   return operation;
 }
 

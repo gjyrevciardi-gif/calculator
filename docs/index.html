@@ -13,17 +13,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app" aria-label="Calculator demo">
+  <main class="app" aria-label="Calculator">
     <section class="calculator">
       <div class="topbar">
         <button class="history-button" id="historyButton" type="button" aria-label="History">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7" />
-            <path d="M3 4v5h5" />
-            <path d="M12 7v5l3 2" />
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 5.5V12H6.5" />
           </svg>
         </button>
-        <button class="menu-button" id="menuButton" type="button" aria-label="Markup menu">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Markup settings" aria-controls="markupPanel" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="6" y="3" width="12" height="18" rx="2" />
             <path d="M8.5 7h7" />
@@ -33,6 +32,9 @@
             <circle cx="9" cy="15" r=".7" />
             <circle cx="12" cy="15" r=".7" />
             <circle cx="15" cy="15" r=".7" />
+            <circle cx="9" cy="18" r=".7" />
+            <circle cx="12" cy="18" r=".7" />
+            <circle cx="15" cy="18" r=".7" />
           </svg>
         </button>
       </div>
@@ -45,8 +47,10 @@
         </div>
       </div>
 
-      <div class="expression" id="expression"></div>
-      <div class="display" id="display">0</div>
+      <div class="readout">
+        <div class="expression" id="expression"></div>
+        <div class="display" id="display" role="status" aria-live="polite" aria-atomic="true">0</div>
+      </div>
 
       <div class="keys">
         <button class="key utility" data-action="backspace" aria-label="Backspace">
@@ -56,35 +60,39 @@
           </svg>
         </button>
         <button class="key utility clear-key" id="clearButton" data-action="all-clear">AC</button>
-        <button class="key utility" data-action="percent">%</button>
-        <button class="key operation" data-operation="/">&divide;</button>
+        <button class="key utility" data-action="percent" aria-label="Percent">%</button>
+        <button class="key operation" data-operation="/" aria-label="Divide">&divide;</button>
 
         <button class="key" data-digit="7">7</button>
         <button class="key" data-digit="8">8</button>
         <button class="key" data-digit="9">9</button>
-        <button class="key operation" data-operation="x">&times;</button>
+        <button class="key operation" data-operation="x" aria-label="Multiply">&times;</button>
 
         <button class="key" data-digit="4">4</button>
         <button class="key" data-digit="5">5</button>
         <button class="key" data-digit="6">6</button>
-        <button class="key operation" data-operation="-">-</button>
+        <button class="key operation" data-operation="-" aria-label="Subtract">&minus;</button>
 
         <button class="key" data-digit="1">1</button>
         <button class="key" data-digit="2">2</button>
         <button class="key" data-digit="3">3</button>
-        <button class="key operation" data-operation="+">+</button>
+        <button class="key operation" data-operation="+" aria-label="Add">+</button>
 
-        <button class="key utility" data-action="sign">+/-</button>
+        <button class="key sign-key" data-action="sign" aria-label="Change sign">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 11h10M13 6v10M11 33 29 7M24 29h10" />
+          </svg>
+        </button>
         <button class="key" data-digit="0">0</button>
-        <button class="key" data-action="decimal">,</button>
-        <button class="key operation" data-action="equals">=</button>
+        <button class="key decimal-key" data-action="decimal" aria-label="Decimal point">.</button>
+        <button class="key operation" data-action="equals" aria-label="Equals">=</button>
       </div>
     </section>
 
     <aside class="history-panel" id="historyPanel" hidden>
       <div class="history-header">
         <h2>History</h2>
-        <button id="closeHistoryButton" type="button">x</button>
+        <button id="closeHistoryButton" type="button" aria-label="Close history">&times;</button>
       </div>
       <div class="history-list" id="historyList"></div>
     </aside>
